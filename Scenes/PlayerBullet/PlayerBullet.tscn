@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://y0fqxxqd1sco"]
+
+[ext_resource type="PackedScene" uid="uid://d2cku0ffxechq" path="res://Scenes/BaseBullet/BaseBullet.tscn" id="1_qw5h6"]
+[ext_resource type="Texture2D" uid="uid://bf07xwo53476y" path="res://assets/items/bullet1.png" id="2_nik60"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nik60"]
+
+[node name="PlayerBullet" instance=ExtResource("1_qw5h6")]
+collision_layer = 4
+collision_mask = 9
+
+[node name="CollisionShape2D" parent="." index="0"]
+shape = SubResource("CircleShape2D_nik60")
+
+[node name="Sprite2D" parent="." index="1"]
+texture = ExtResource("2_nik60")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

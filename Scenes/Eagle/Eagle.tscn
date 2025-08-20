@@ -1,0 +1,80 @@
+[gd_scene load_steps=12 format=3 uid="uid://b4n5cryewm67p"]
+
+[ext_resource type="PackedScene" uid="uid://dse3atfg53ib1" path="res://Scenes/EnemyBase/EnemyBase.tscn" id="1_0ijd2"]
+[ext_resource type="Script" uid="uid://b6rp84dx5ppga" path="res://Scenes/Eagle/Eagle.gd" id="2_mhhwh"]
+[ext_resource type="Texture2D" uid="uid://gbvbs5o8tj2w" path="res://assets/enemies/eagle/eagle-attack.png" id="3_wqqp2"]
+[ext_resource type="PackedScene" uid="uid://dcebvhwsdo1hw" path="res://Scenes/Shooter/Shooter.tscn" id="4_4n21o"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4n21o"]
+height = 22.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhkv1"]
+atlas = ExtResource("3_wqqp2")
+region = Rect2(0, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kqwsp"]
+atlas = ExtResource("3_wqqp2")
+region = Rect2(40, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_282ge"]
+atlas = ExtResource("3_wqqp2")
+region = Rect2(80, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1f6j7"]
+atlas = ExtResource("3_wqqp2")
+region = Rect2(120, 0, 40, 41)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mou3y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fhkv1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kqwsp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_282ge")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1f6j7")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_64h5m"]
+radius = 15.0333
+
+[node name="Eagle" instance=ExtResource("1_0ijd2")]
+collision_mask = 0
+script = ExtResource("2_mhhwh")
+fly_speed = Vector2(35, 15)
+
+[node name="CollisionShape2D" parent="." index="1"]
+shape = SubResource("CapsuleShape2D_4n21o")
+
+[node name="AnimatedSprite2D" parent="." index="2"]
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_mou3y")
+animation = &"fly"
+frame = 2
+frame_progress = 0.436483
+
+[node name="CollisionShape2D" parent="HitBox" index="0"]
+shape = SubResource("CircleShape2D_64h5m")
+
+[node name="DirectionTimer" type="Timer" parent="." index="4"]
+wait_time = 3.0
+
+[node name="PlayerDetector" type="RayCast2D" parent="." index="5"]
+target_position = Vector2(0, 300)
+collision_mask = 2
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="Shooter" parent="." index="6" instance=ExtResource("4_4n21o")]
+bullet_key = 3
+
+[connection signal="timeout" from="DirectionTimer" to="." method="_on_direction_timer_timeout"]
