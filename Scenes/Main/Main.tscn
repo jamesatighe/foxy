@@ -1,10 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://dhb53fao6qowe"]
+[gd_scene load_steps=6 format=3 uid="uid://dhb53fao6qowe"]
 
 [ext_resource type="Script" uid="uid://bukwl4lv7wolx" path="res://Scenes/Main/Main.gd" id="1_o8wgc"]
 [ext_resource type="Texture2D" uid="uid://ccx2gi20ejcwq" path="res://assets/backgrounds/game_background_3/game_background_3. 2.png" id="1_qtv3y"]
 [ext_resource type="FontFile" uid="uid://b8dx6iwqpbvhp" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="2_cmk6n"]
 [ext_resource type="AudioStream" uid="uid://btygtqgh2m6ud" path="res://assets/sound/Farm Frolics.ogg" id="3_cmk6n"]
-[ext_resource type="PackedScene" uid="uid://do3x34maebwjd" path="res://Scenes/HighScoreDisplay/HighScoreDisplay.tscn" id="4_i3fi7"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_i3fi7"]
 font = ExtResource("2_cmk6n")
@@ -81,33 +80,3 @@ size_flags_vertical = 4
 theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 12
 columns = 5
-
-[node name="HighScoreDisplay" parent="MarginContainer/GridContainer" instance=ExtResource("4_i3fi7")]
-layout_mode = 2
-
-[node name="HighScoreDisplay2" parent="MarginContainer/GridContainer" instance=ExtResource("4_i3fi7")]
-layout_mode = 2
-
-[node name="HighScoreDisplay3" parent="MarginContainer/GridContainer" instance=ExtResource("4_i3fi7")]
-layout_mode = 2
-
-[node name="HighScoreDisplay4" parent="MarginContainer/GridContainer" instance=ExtResource("4_i3fi7")]
-layout_mode = 2
-
-[node name="HighScoreDisplay5" parent="MarginContainer/GridContainer" instance=ExtResource("4_i3fi7")]
-layout_mode = 2
-
-[node name="HighScoreDisplay6" parent="MarginContainer/GridContainer" instance=ExtResource("4_i3fi7")]
-layout_mode = 2
-
-[node name="HighScoreDisplay7" parent="MarginContainer/GridContainer" instance=ExtResource("4_i3fi7")]
-layout_mode = 2
-
-[node name="HighScoreDisplay8" parent="MarginContainer/GridContainer" instance=ExtResource("4_i3fi7")]
-layout_mode = 2
-
-[node name="HighScoreDisplay9" parent="MarginContainer/GridContainer" instance=ExtResource("4_i3fi7")]
-layout_mode = 2
-
-[node name="HighScoreDisplay10" parent="MarginContainer/GridContainer" instance=ExtResource("4_i3fi7")]
-layout_mode = 2

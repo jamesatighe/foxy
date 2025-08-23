@@ -58,4 +58,4 @@ func save_high_scores():
 func try_add_new_score(score: int):
 	high_scores.add_new_score(score)
 	save_high_scores()	
-	cached_score = score
+	#cached_score = score

@@ -274,13 +274,14 @@ position = Vector2(141, -37)
 [node name="Snail" parent="." instance=ExtResource("3_78m1b")]
 position = Vector2(315, -42)
 points = 2
-knockback = Vector2(200, -100)
+knockback = Vector2(150, -130)
+skid_mutiplier = 0.5
 
 [node name="Snail2" parent="." instance=ExtResource("3_78m1b")]
 position = Vector2(371, -42)
 points = 2
 knockback = Vector2(100, -130)
-skid_mutiplier = 0.3
+skid_mutiplier = 0.2
 
 [node name="Eagle" parent="." instance=ExtResource("7_txgif")]
 position = Vector2(344, -140)

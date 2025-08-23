@@ -1,10 +1,19 @@
 extends Control
 
+@onready var grid_container: GridContainer = $MarginContainer/GridContainer
+const HIGH_SCORE_DISPLAY = preload("res://Scenes/HighScoreDisplay/HighScoreDisplay.tscn")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("Test"):
 		GameManager.load_next_level()
 
+func set_scores() -> void:
+	for score: HighScore in GameManager.high_scores.get_scores_list():
+		var hsd: HighScoreDisplayItem = HIGH_SCORE_DISPLAY.instantiate()
+		hsd.setup(score)
+		grid_container.add_child(hsd)
+		
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	set_scores()

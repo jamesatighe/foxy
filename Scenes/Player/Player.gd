@@ -67,24 +67,23 @@ func _physics_process(delta: float) -> void:
 			# Detect landing whilst hurt
 			if !_was_on_floor and is_on_floor():
 				_is_skidding = true
-				#_skid_time_left = _skid_min_time
-				_skid_time_left = clamp(_initial_hurt_x / 100.0, _skid_min_time, 1.0)
+				_skid_time_left = clamp((_initial_hurt_x / 100.0) * _current_skid_multiplier, _skid_min_time, 1.5)
+			
 				
-			if is_on_floor():
-				if abs(velocity.x) > 5:
-					_is_skidding = true
+			if is_on_floor() and !_is_skidding and abs(velocity.x) > 5:
+				_is_skidding = true
+				_skid_time_left = clamp((_initial_hurt_x / 100.0) * _current_skid_multiplier, _skid_min_time, 1.5)
 					#_skid_time_left = max(_skid_time_left, _skid_min_time)
-					_skid_time_left = max(_skid_time_left, clamp(_initial_hurt_x / 100.0, _skid_min_time, 1.0))
+					#_skid_time_left = max(_skid_time_left, clamp(_initial_hurt_x / 100.0, _skid_min_time, 1.0))
 					
-					
-				#Apply skid damping
+			if is_on_floor() and _is_skidding:
 				var skid_strength = lerp(200.0, 600.0, clamp(_initial_hurt_x / 200.0, 0.0, 1.0))
-				#velocity.x = move_toward(velocity.x, 0, _skid_amount * delta)
 				velocity.x = move_toward(velocity.x, 0, skid_strength * _current_skid_multiplier * delta)
 
-				if _is_skidding:
-					_skid_time_left -= delta
+				_skid_time_left -= delta
+					
 				if _skid_time_left <= 0.0 or abs(velocity.x) < 1.0:
+					velocity.x = 0
 					_is_skidding = false
 					
 			else:
