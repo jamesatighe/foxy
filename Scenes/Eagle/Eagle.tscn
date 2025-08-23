@@ -51,6 +51,7 @@ radius = 15.0333
 collision_mask = 0
 script = ExtResource("2_mhhwh")
 fly_speed = Vector2(35, 15)
+knockback = Vector2(75, -130)
 
 [node name="CollisionShape2D" parent="." index="1"]
 shape = SubResource("CapsuleShape2D_4n21o")

@@ -1,5 +1,7 @@
 extends EnemyBase
 
+class_name Enemy
+
 @onready var ray_cast_2d: RayCast2D = $RayCast2D
 
 func _enter_tree() -> void:

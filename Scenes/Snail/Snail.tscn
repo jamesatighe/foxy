@@ -91,6 +91,7 @@ size = Vector2(23, 17)
 
 [node name="Snail" instance=ExtResource("1_5cd4y")]
 script = ExtResource("2_hdgxo")
+knockback = Vector2(30, -100)
 
 [node name="SpawnPoint" parent="." index="0"]
 position = Vector2(0, -10)

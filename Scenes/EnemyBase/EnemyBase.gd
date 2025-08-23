@@ -6,6 +6,8 @@ const FALL_OFF_Y: int = 200.0
 
 @export var point: int = 1
 @export var speed: float = 30.0
+@export var knockback: Vector2 = Vector2(50, -130) 
+@export var skid_mutiplier: float = 1.0
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var spawn_point: Marker2D = $SpawnPoint

@@ -32,6 +32,7 @@ var _invincible: bool = false
 var _skid_min_time: float = 0.3
 var _skid_time_left: float = 0.0
 var _skid_amount: float = 300
+var _current_skid_multiplier: float = 1.0
 var _was_on_floor: bool = false
 var _initial_hurt_x: float = 0.0 #Track initial knockback
 
@@ -60,21 +61,27 @@ func _physics_process(delta: float) -> void:
 		
 	velocity.y = clampf(velocity.y, JUMPSPEED, MAXFALL)
 	
+	#Hurt code
 	if _is_hurt:
 		if enable_knockback:
 			# Detect landing whilst hurt
 			if !_was_on_floor and is_on_floor():
 				_is_skidding = true
-				_skid_time_left = _skid_min_time
+				#_skid_time_left = _skid_min_time
+				_skid_time_left = clamp(_initial_hurt_x / 100.0, _skid_min_time, 1.0)
 				
 			if is_on_floor():
 				if abs(velocity.x) > 5:
 					_is_skidding = true
-					_skid_time_left = max(_skid_time_left, _skid_min_time)
+					#_skid_time_left = max(_skid_time_left, _skid_min_time)
+					_skid_time_left = max(_skid_time_left, clamp(_initial_hurt_x / 100.0, _skid_min_time, 1.0))
+					
 					
 				#Apply skid damping
-				velocity.x = move_toward(velocity.x, 0, _skid_amount * delta)
-				
+				var skid_strength = lerp(200.0, 600.0, clamp(_initial_hurt_x / 200.0, 0.0, 1.0))
+				#velocity.x = move_toward(velocity.x, 0, _skid_amount * delta)
+				velocity.x = move_toward(velocity.x, 0, skid_strength * _current_skid_multiplier * delta)
+
 				if _is_skidding:
 					_skid_time_left -= delta
 				if _skid_time_left <= 0.0 or abs(velocity.x) < 1.0:
@@ -117,7 +124,6 @@ func update_debug_label() -> void:
 	ds += "Hurt:%s\n" % [_is_hurt]
 	ds += "Enable Knockback:%s\n" % [enable_knockback]
 	ds += "V:%.1f,%.1f\n" % [velocity.x, velocity.y]
-	ds += "P:%.1f,%.1f" % [global_position.x, global_position.y]
 	debug_label.text = ds
 
 func fallen_off() -> void:
@@ -157,16 +163,22 @@ func apply_hit() -> void:
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	if _invincible:
 		return
-	HURT_JUMP_VELOCITY.x = 0
-	if (area.global_position.x < global_position.x):
-		var direction = Vector2(knockback.x, knockback.y)
-		HURT_JUMP_VELOCITY = direction
-	else:
-		var direction = Vector2(-knockback.x, knockback.y)
-		HURT_JUMP_VELOCITY = direction
 		
-	if hurt_timer.is_stopped():
-		call_deferred("apply_hit") 
+	var enemy = area.get_parent()
+	if enemy is Enemy:
+		var kb: Vector2 = enemy.knockback
+		var skid_mult: float = enemy.skid_mutiplier
+	
+		if (area.global_position.x < global_position.x):
+			HURT_JUMP_VELOCITY = Vector2(kb.x, kb.y)
+		else:
+			HURT_JUMP_VELOCITY = Vector2(-kb.x, kb.y)
+		
+		if hurt_timer.is_stopped():
+			call_deferred("apply_hit") 
+		
+		_initial_hurt_x = abs(HURT_JUMP_VELOCITY.x) * skid_mult
+		_current_skid_multiplier = skid_mult
 
 func _on_hurt_timer_timeout() -> void:
 	_is_hurt = false
