@@ -1,0 +1,61 @@
+[gd_scene load_steps=4 format=3 uid="uid://bncoos4gx3of0"]
+
+[ext_resource type="LabelSettings" uid="uid://bec7v4c1af3y" path="res://Resources/HighScoreDisplay_48.tres" id="1_iteex"]
+[ext_resource type="Script" uid="uid://dt3jve02y287l" path="res://Scenes/Hud/Hud.gd" id="1_xymhr"]
+[ext_resource type="Texture2D" uid="uid://cmx8xfahoxis6" path="res://assets/items/pixel heart 2.png" id="2_xymhr"]
+
+[node name="Hud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xymhr")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "00000 "
+label_settings = ExtResource("1_iteex")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="Heart1" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_xymhr")
+stretch_mode = 4
+
+[node name="Heart2" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_xymhr")
+stretch_mode = 4
+
+[node name="Heart3" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_xymhr")
+stretch_mode = 4
+
+[node name="Heart4" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_xymhr")
+stretch_mode = 4
+
+[node name="Heart5" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_xymhr")
+stretch_mode = 4

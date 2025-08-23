@@ -121,6 +121,8 @@ func update_debug_label() -> void:
 	var ds: String = ""
 	ds += "Invincible:%s\n" % [_invincible]
 	ds += "Invincible Time:%.1f\n" % [invincible_timer.time_left]
+	ds += "Is Skidding:%s\n" % [_is_skidding]
+	ds += "Skid Time:%.1f\n" % [_skid_time_left]
 	ds += "Hurt:%s\n" % [_is_hurt]
 	ds += "Enable Knockback:%s\n" % [enable_knockback]
 	ds += "V:%.1f,%.1f\n" % [velocity.x, velocity.y]

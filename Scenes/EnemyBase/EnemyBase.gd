@@ -4,7 +4,7 @@ class_name EnemyBase
 
 const FALL_OFF_Y: int = 200.0
 
-@export var point: int = 1
+@export var points: int = 1
 @export var speed: float = 30.0
 @export var knockback: Vector2 = Vector2(50, -130) 
 @export var skid_mutiplier: float = 1.0
@@ -34,6 +34,7 @@ func die() -> void:
 	SignalHub.emit_on_create_object(global_position, Constants.ObjectType.EXPLOSION)
 	SignalHub.emit_on_create_object(spawn_point.global_position, Constants.ObjectType.PICKUP)
 	queue_free()
+	SignalHub.on_scored.emit(points)
 	
 func _on_visible_on_screen_notifier_2d_screen_entered() -> void:
 	pass # Replace with function body.

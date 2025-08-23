@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=4 uid="uid://yu8as1s5r1nd"]
+[gd_scene load_steps=12 format=4 uid="uid://yu8as1s5r1nd"]
 
 [ext_resource type="Script" uid="uid://qr4aqri51h4q" path="res://Scenes/LevelBase/LevelBase.gd" id="1_3lxj6"]
 [ext_resource type="Texture2D" uid="uid://cc2armw2f21lv" path="res://assets/tiles/Terrain (16x16).png" id="1_wrhoe"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dt4rymi31kis0" path="res://Scenes/FruitPickup/FruitPickup.tscn" id="6_ooqsx"]
 [ext_resource type="PackedScene" uid="uid://b4n5cryewm67p" path="res://Scenes/Eagle/Eagle.tscn" id="7_txgif"]
 [ext_resource type="AudioStream" uid="uid://bjuv6pyvyu74t" path="res://assets/sound/Flowing Rocks.ogg" id="8_o536s"]
+[ext_resource type="PackedScene" uid="uid://bncoos4gx3of0" path="res://Scenes/Hud/Hud.tscn" id="9_dufl6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ilmpw"]
 texture = ExtResource("1_wrhoe")
@@ -272,16 +273,24 @@ position = Vector2(141, -37)
 
 [node name="Snail" parent="." instance=ExtResource("3_78m1b")]
 position = Vector2(315, -42)
+points = 2
 knockback = Vector2(200, -100)
 
 [node name="Snail2" parent="." instance=ExtResource("3_78m1b")]
 position = Vector2(371, -42)
+points = 2
 knockback = Vector2(100, -130)
+skid_mutiplier = 0.3
 
 [node name="Eagle" parent="." instance=ExtResource("7_txgif")]
 position = Vector2(344, -140)
+points = 4
 
 [node name="Music" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("8_o536s")
 pitch_scale = 0.01
 autoplay = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Hud" parent="CanvasLayer" instance=ExtResource("9_dufl6")]
